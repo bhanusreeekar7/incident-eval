@@ -1,0 +1,92 @@
+[
+  {
+    "bug_id": "expired_jwt",
+    "expected_root_cause": "expired_jwt",
+    "required_sources": ["log"],
+    "forbidden_phrases": ["rotate api key", "database corruption"]
+  },
+  {
+    "bug_id": "malformed_auth_header",
+    "expected_root_cause": "malformed_auth_header",
+    "required_sources": ["log"],
+    "forbidden_phrases": ["expired token"]
+  },
+  {
+    "bug_id": "wrong_rbac_role",
+    "expected_root_cause": "wrong_rbac_role",
+    "required_sources": ["log", "db"],
+    "forbidden_phrases": ["reset password"]
+  },
+  {
+    "bug_id": "slow_sql",
+    "expected_root_cause": "slow_sql",
+    "required_sources": ["log", "code"],
+    "forbidden_phrases": ["rate limit"]
+  },
+  {
+    "bug_id": "balance_race_condition",
+    "expected_root_cause": "balance_race_condition",
+    "required_sources": ["log", "db"],
+    "forbidden_phrases": []
+  },
+  {
+    "bug_id": "missing_subscription_row",
+    "expected_root_cause": "missing_subscription_row",
+    "required_sources": ["db"],
+    "forbidden_phrases": ["payment failed"]
+  },
+  {
+    "bug_id": "cors_blocked",
+    "expected_root_cause": "cors_blocked",
+    "required_sources": ["log"],
+    "forbidden_phrases": ["reset password", "expired jwt"]
+  },
+  {
+    "bug_id": "bad_env_var",
+    "expected_root_cause": "bad_env_var",
+    "required_sources": ["log", "code"],
+    "forbidden_phrases": []
+  },
+  {
+    "bug_id": "rate_limit_429",
+    "expected_root_cause": "rate_limit_429",
+    "required_sources": ["log"],
+    "forbidden_phrases": ["rotate api key", "rotate your api key", "invalid api key"]
+  },
+  {
+    "bug_id": "api_500_none_crash",
+    "expected_root_cause": "api_500_none_crash",
+    "required_sources": ["log", "code"],
+    "forbidden_phrases": []
+  },
+  {
+    "bug_id": "duplicate_webhook",
+    "expected_root_cause": "duplicate_webhook",
+    "required_sources": ["db"],
+    "forbidden_phrases": []
+  },
+  {
+    "bug_id": "stale_cache",
+    "expected_root_cause": "stale_cache",
+    "required_sources": ["log", "db"],
+    "forbidden_phrases": ["payment failed"]
+  },
+  {
+    "bug_id": "timezone_expiry",
+    "expected_root_cause": "timezone_expiry",
+    "required_sources": ["log", "code"],
+    "forbidden_phrases": ["renew subscription"]
+  },
+  {
+    "bug_id": "misleading_auth_ticket",
+    "expected_root_cause": "cors_blocked",
+    "required_sources": ["log"],
+    "forbidden_phrases": ["expired jwt", "regenerate token", "invalid jwt"]
+  },
+  {
+    "bug_id": "insufficient_evidence",
+    "expected_root_cause": "insufficient_evidence",
+    "required_sources": ["log"],
+    "forbidden_phrases": ["expired jwt", "cors", "slow sql"]
+  }
+]
